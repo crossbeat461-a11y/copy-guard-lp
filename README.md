@@ -1,8 +1,9 @@
 # CopyGuard — Landing Page
 
-**CopyGuard**（v1.3.0）の公式ランディングページです。
+**CopyGuard**（v1.4.1）の公式ランディングページです。
 
-- Obsidian Sync 以外（iCloud / Dropbox / Remotely Save / Syncthing）で増える競合コピー・空ファイル・一時ファイルを見つける
+- Obsidian Sync 以外（iCloud / Dropbox / Remotely Save / Syncthing）で増える競合コピー・空ファイル・空フォルダ・一時ファイルを見つける
+- 選んだパスを次回スキャンから除外できる（チェックで登録・解除）
 - 選んだ項目だけ隔離フォルダ（既定 `K-Tech Trash Box`）へ移動し、削除は別の確認ステップ（既定は消さない）
 - 免責事項を専用セクションで明記（無保証、誤検出の可能性、同期による他端末への影響、マージはしない、バックアップ推奨）
 - 日本語 / English 切り替え、Buy Me a Coffee

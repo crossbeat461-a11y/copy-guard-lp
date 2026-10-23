@@ -39,8 +39,8 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CopyGuard v1.3.0 | 競合コピーとクラッシュ後の一時ファイルを、確認してから片づける Obsidian プラグイン</title>
-    <meta name="description" content="CopyGuard は Obsidian 用の整理プラグイン。iCloud・Dropbox・Remotely Save・Syncthing など Obsidian Sync 以外の同期で増える競合コピー・空ファイル・一時ファイルを見つけ、選んだものだけ隔離フォルダへ移します。削除は別の確認ステップ、既定は削除ミスをおこさない。無料・MIT。">
+    <title>CopyGuard v1.4.1 | 競合コピーとクラッシュ後の一時ファイルを、確認してから片づける Obsidian プラグイン</title>
+    <meta name="description" content="CopyGuard は Obsidian 用の整理プラグイン。競合コピー・空ファイル・空フォルダ・一時ファイルを見つけ、選んだものだけ隔離するか、次回スキャンから除外できます。削除は別の確認ステップ、既定は削除ミスをおこさない。無料・MIT。">
     <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="author" content="K-Tech Studio">
     <meta name="theme-color" content="#7c3aed">
@@ -51,8 +51,8 @@
     <link rel="sitemap" type="application/xml" href="https://copy-guard-lp.vercel.app/sitemap.xml">
     <meta property="og:site_name" content="K-Tech Studio">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="CopyGuard v1.3.0 | Review sync clutter, then clean it up yourself">
-    <meta property="og:description" content="Finds sync-conflict copies, empty files, and leftover temp files from iCloud / Dropbox / Remotely Save / Syncthing. Moves only what you approve. Deleting is a separate, confirmed step built to avoid delete mistakes.">
+    <meta property="og:title" content="CopyGuard v1.4.1 | Review sync clutter, then clean it up yourself">
+    <meta property="og:description" content="Finds sync-conflict copies, empty files, empty folders, and leftover temp files. Move only what you approve, or skip paths on the next scan. Deleting is a separate, confirmed step built to avoid delete mistakes.">
     <meta property="og:url" content="https://copy-guard-lp.vercel.app/">
     <meta property="og:image" content="https://copy-guard-lp.vercel.app/og.svg">
     <meta property="og:image:type" content="image/svg+xml">
@@ -63,8 +63,8 @@
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@K_Tech_Dev">
-    <meta name="twitter:title" content="CopyGuard v1.3.0 | Review sync clutter, then clean it up yourself">
-    <meta name="twitter:description" content="Finds sync-conflict copies, empty files, and temp files from iCloud / Dropbox / Remotely Save / Syncthing. You review, then decide. Free &amp; MIT.">
+    <meta name="twitter:title" content="CopyGuard v1.4.1 | Review sync clutter, then clean it up yourself">
+    <meta name="twitter:description" content="Finds sync-conflict copies, empty files, empty folders, and temp files. Skip selected paths on the next scan. You review, then decide. Free &amp; MIT.">
     <meta name="twitter:image" content="https://copy-guard-lp.vercel.app/og.svg">
     <meta name="twitter:image:alt" content="CopyGuard — Review sync clutter, then clean it up yourself.">
     <script type="application/ld+json">
@@ -92,12 +92,12 @@
           "name": "CopyGuard",
           "url": "https://copy-guard-lp.vercel.app/",
           "image": "https://copy-guard-lp.vercel.app/og.svg",
-          "description": "Obsidian plugin that finds sync-conflict copies, empty files, and leftover temp files from non-Sync backends (iCloud, Dropbox, Remotely Save, Syncthing), then moves only approved items into a quarantine folder before an optional, confirmed delete.",
+          "description": "Obsidian plugin that finds sync-conflict copies, empty files, empty folders, and leftover temp files from non-Sync backends (iCloud, Dropbox, Remotely Save, Syncthing), then moves only approved items into a quarantine folder, or skips registered paths on later scans, before an optional, confirmed delete.",
           "applicationCategory": "UtilitiesApplication",
           "operatingSystem": "Obsidian",
-          "softwareVersion": "1.3.0",
+          "softwareVersion": "1.4.1",
           "datePublished": "2026-08-29",
-          "dateModified": "2026-09-20",
+          "dateModified": "2026-10-23",
           "isAccessibleForFree": true,
           "license": "https://github.com/crossbeat461-a11y/copy-guard/blob/main/LICENSE",
           "downloadUrl": "https://github.com/crossbeat461-a11y/copy-guard/releases/latest",
@@ -115,7 +115,7 @@
               "name": "CopyGuard は何をするツールですか？",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "同期でできた競合コピー、空ファイル、一時・破損ファイルを見つけ、あなたが選んだ項目だけを隔離フォルダ（既定は K-Tech Trash Box）に移します。削除はその後の別ステップで、既定は削除ミスをおこさないです。"
+                "text": "同期でできた競合コピー、空ファイル、空フォルダ、一時・破損ファイルを見つけ、あなたが選んだ項目だけを隔離フォルダ（既定は K-Tech Trash Box）に移すか、次回スキャンから除外できます。削除はその後の別ステップで、既定は削除ミスをおこさないです。"
               }
             },
             {
@@ -1008,7 +1008,7 @@
         <div class="container">
             <div class="plugin-badge-row">
                 <span class="badge badge-obsidian">K-Tech Studio</span>
-                <span class="badge badge-version" id="version-badge">v1.3.0</span>
+                <span class="badge badge-version" id="version-badge">v1.4.1</span>
                 <span class="badge badge-guard">
                     <span class="lang-ja">確認してから削除</span>
                     <span class="lang-en">Review, then delete</span>
@@ -1021,8 +1021,8 @@
                 <span class="lang-en">Sync clutter, <span class="purple">reviewed</span> before you delete it</span>
             </h1>
 
-            <p class="lead lang-ja">CopyGuard は、iCloud・Dropbox・Remotely Save・Syncthing など、Obsidian Sync 以外の方法で同期しているときに増える「競合コピー」「空ファイル」「一時・破損ファイル」を見つける整理プラグインです。見つけた項目は、選んだものだけ隔離フォルダへ移すだけ。削除は別の確認ステップで、既定は「削除ミスをおこさない」です。無料（MIT）。</p>
-            <p class="lead lang-en">CopyGuard is a tidy-up plugin for vaults synced with iCloud, Dropbox, Remotely Save, or Syncthing — the setups without Obsidian Sync's built-in conflict merging. It finds sync-conflict copies, empty files, and leftover temp files, then moves only what you approve into a quarantine folder. Deleting is a separate, confirmed step built to avoid delete mistakes. Free &amp; MIT.</p>
+            <p class="lead lang-ja">CopyGuard は、iCloud・Dropbox・Remotely Save・Syncthing など、Obsidian Sync 以外の方法で同期しているときに増える「競合コピー」「空ファイル」「空フォルダ」「一時・破損ファイル」を見つける整理プラグインです。見つけた項目は、選んだものだけ隔離フォルダへ移すか、作業用として次回スキャンから除外できます。削除は別の確認ステップで、既定は「削除ミスをおこさない」です。無料（MIT）。</p>
+            <p class="lead lang-en">CopyGuard is a tidy-up plugin for vaults synced with iCloud, Dropbox, Remotely Save, or Syncthing — the setups without Obsidian Sync's built-in conflict merging. It finds sync-conflict copies, empty files, empty folders, and leftover temp files. Move only what you approve into a quarantine folder, or skip working files and folders on the next scan. Deleting is a separate, confirmed step built to avoid delete mistakes. Free &amp; MIT.</p>
 
             <div class="hero-cta">
                 <a href="https://obsidian.md/plugins?id=copy-guard" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
@@ -1179,8 +1179,8 @@
                     <span class="flow-num">2</span>
                     <h3 class="lang-ja">グループで確認</h3>
                     <h3 class="lang-en">Review by group</h3>
-                    <p class="lang-ja">競合コピー・空ファイル・一時ファイルに分けて一覧表示します。</p>
-                    <p class="lang-en">Conflict copies, empty files, and temp files are listed separately with badges.</p>
+                    <p class="lang-ja">競合コピー・空ファイル・空フォルダ・一時ファイルに分けて一覧表示します。</p>
+                    <p class="lang-en">Conflict copies, empty files, empty folders, and temp files are listed separately with badges.</p>
                 </article>
                 <article class="flow-step">
                     <span class="flow-num">3</span>
@@ -1230,6 +1230,20 @@
                     <p class="lang-en">Empty files only count once they're past a minimum age, and you choose which extensions matter.</p>
                 </article>
                 <article class="feature-card">
+                    <span class="icon">📄</span>
+                    <h3 class="lang-ja">名前だけの空ファイルと空フォルダ</h3>
+                    <h3 class="lang-en">Named empty files and empty folders</h3>
+                    <p class="lang-ja">中身が0バイトのファイル（拡張子は問わない）と、子が一つもないフォルダを、チェック一つで追加できます。経過日数の条件はありません。</p>
+                    <p class="lang-en">One extra checkbox lists 0-byte files of any type and folders with no children. No age filter.</p>
+                </article>
+                <article class="feature-card">
+                    <span class="icon">☑</span>
+                    <h3 class="lang-ja">次回スキャンから除外</h3>
+                    <h3 class="lang-en">Skip on the next scan</h3>
+                    <p class="lang-ja">作業用のファイルやフォルダは、選んで登録すると次から出ません。設定のチェックを外すとまた対象になります。隔離はしません。</p>
+                    <p class="lang-en">Register working files or folders so later scans skip them. Uncheck in settings to include them again. They are not moved.</p>
+                </article>
+                <article class="feature-card">
                     <span class="icon">⛔</span>
                     <h3 class="lang-ja">開いているファイルは除外</h3>
                     <h3 class="lang-en">Skips files you're using</h3>
@@ -1268,15 +1282,17 @@
                         <span class="lang-en">✓ Does</span>
                     </h3>
                     <ul class="lang-ja">
-                        <li>競合コピー・空ファイル・一時ファイルの検出（名前、大きさ、同じフォルダなら中身の一致）</li>
+                        <li>競合コピー・空ファイル・空フォルダ・一時ファイルの検出（名前、大きさ、同じフォルダなら中身の一致）</li>
                         <li>同じ内容のコピーだけをまとめて選ぶ（確認してから隔離）</li>
+                        <li>選んだ項目を次回スキャンから除外（チェックで登録・解除。移動はしない）</li>
                         <li>選んだ項目だけを隔離フォルダへ移動</li>
                         <li>隔離フォルダの最終削除は、必ず確認してから（既定は削除ミスをおこさない）</li>
                         <li>削除先はアプリの「削除したファイル」設定に従う</li>
                     </ul>
                     <ul class="lang-en">
-                        <li>Detect conflict copies, empty files, and temp files (by name, size, and same-folder byte match)</li>
+                        <li>Detect conflict copies, empty files, empty folders, and temp files (by name, size, and same-folder byte match)</li>
                         <li>Select only copies that match the original, then you review and move</li>
+                        <li>Register selected files or folders to skip on later scans (checkbox list; not moved)</li>
                         <li>Move only the items you select into a quarantine folder</li>
                         <li>Ask for confirmation before any final delete (default is built to avoid delete mistakes)</li>
                         <li>Follow the app's own “Deleted files” destination setting</li>
@@ -1351,7 +1367,7 @@
                         <tr>
                             <td><span class="lang-ja">隔離フォルダ（Trash Box）</span><span class="lang-en">Quarantine folder</span></td>
                             <td><code>K-Tech Trash Box</code></td>
-                            <td><span class="lang-ja">競合コピー・空ファイル・一時ファイルの移動先</span><span class="lang-en">Where approved items are moved</span></td>
+                            <td><span class="lang-ja">競合コピー・空ファイル・空フォルダ・一時ファイルの移動先</span><span class="lang-en">Where approved items are moved</span></td>
                         </tr>
                         <tr>
                             <td><span class="lang-ja">スキャン / 除外フォルダ</span><span class="lang-en">Scan / excluded folders</span></td>
@@ -1372,6 +1388,16 @@
                             <td><span class="lang-ja">空ファイルを検出する</span><span class="lang-en">Detect empty files</span></td>
                             <td><span class="lang-ja">ON・7日・md</span><span class="lang-en">ON, 7 days, md</span></td>
                             <td><span class="lang-ja">開いているファイルは対象外。日数・拡張子は変更可能</span><span class="lang-en">Open files are skipped. Age and extensions are configurable</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="lang-ja">名前だけの空ファイルと空フォルダ</span><span class="lang-en">Empty-named files and empty folders</span></td>
+                            <td>ON</td>
+                            <td><span class="lang-ja">0バイトのファイル（拡張子は問わない）と、子のないフォルダ。経過日数なし</span><span class="lang-en">0-byte files of any type and folders with no children. No age filter</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="lang-ja">次回スキャンから除外</span><span class="lang-en">Skip on the next scan</span></td>
+                            <td><span class="lang-ja">空（未登録）</span><span class="lang-en">Empty (none registered)</span></td>
+                            <td><span class="lang-ja">スキャンで選んで登録。設定のチェックを外すとまた対象。フォルダなら中も除外</span><span class="lang-en">Register from the scan list. Uncheck in settings to include again. A skipped folder skips its contents</span></td>
                         </tr>
                         <tr>
                             <td><span class="lang-ja">一時・破損ファイルを検出する</span><span class="lang-en">Detect temp / corrupt files</span></td>
@@ -1451,7 +1477,31 @@
 
             <div class="changelog">
                 <div class="release">
-                    <span class="release-tag latest">v1.3.0</span>
+                    <span class="release-tag latest">v1.4.1</span>
+                    <div class="release-body">
+                        <span class="release-date">2026.10.23</span>
+                        <h3>
+                            <span class="lang-ja">次回スキャンから除外</span>
+                            <span class="lang-en">Skip selected paths on the next scan</span>
+                        </h3>
+                        <p class="lang-ja">作業用のファイルやフォルダを選んで、次回スキャンから外せます。隔離はしません。設定ではパスごとにチェック。外すとまた対象になります。除外したフォルダの中も対象外です。</p>
+                        <p class="lang-en">Register selected files or folders so later scans skip them. They are not moved. Settings show each path as a checkbox; uncheck to scan it again. A skipped folder also skips everything inside it.</p>
+                    </div>
+                </div>
+                <div class="release">
+                    <span class="release-tag">v1.4.0</span>
+                    <div class="release-body">
+                        <span class="release-date">2026.10.23</span>
+                        <h3>
+                            <span class="lang-ja">名前だけの空ファイルと空フォルダ</span>
+                            <span class="lang-en">Named empty files and empty folders</span>
+                        </h3>
+                        <p class="lang-ja">中身が0バイトのファイル（拡張子は問わない）と、子が一つもない空フォルダを、チェック一つで追加。Vaultのルート、隠し名、開いているファイル、隔離フォルダは対象外。経過日数の空ファイルと重なる0バイトは二重に出しません。削除は二段階のままです。</p>
+                        <p class="lang-en">One extra checkbox lists 0-byte files of any type and folders with no children. Vault root, hidden names, open files, and the quarantine folder stay out. A 0-byte file already listed as an aged empty file is not listed twice. Deletion stays two-step.</p>
+                    </div>
+                </div>
+                <div class="release">
+                    <span class="release-tag">v1.3.0</span>
                     <div class="release-body">
                         <span class="release-date">2026.09.28</span>
                         <h3>
@@ -1586,7 +1636,7 @@
                 <a href="https://buymeacoffee.com/k_tech_studio" target="_blank" rel="noopener noreferrer">☕ Buy Me a Coffee</a>
                 <a href="https://k-tech-lab.vercel.app/" target="_blank" rel="noopener noreferrer">K-Tech Studio</a>
             </div>
-            <p class="footer-copy">CopyGuard v1.3.0 · MIT · &copy; 2026 K-Tech Studio. Stay curious.</p>
+            <p class="footer-copy">CopyGuard v1.4.1 · MIT · &copy; 2026 K-Tech Studio. Stay curious.</p>
             <div class="footer-meta">
                 <button type="button" onclick="togglePolicy()" class="btn-inline-text">About this site</button>
             </div>
