@@ -1,5 +1,12 @@
 {
   "buildCommand": null,
   "outputDirectory": ".",
-  "framework": null
+  "framework": null,
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://k-techlab.com/copy-guard/",
+      "permanent": true
+    }
+  ]
 }
